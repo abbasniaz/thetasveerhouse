@@ -1,15 +1,15 @@
-THE TASVEER HOUSE - PREMIUM WEBSITE DESIGN
+THE TASVEER HOUSE - PREMIUM PHOTOGRAPHY WEBSITE
 
-Files included:
-- index.html
-- styles.css
-- script.js
+Live site (GitHub Pages): https://abbasniaz.github.io/thetasveerhouse/
+Instagram: https://www.instagram.com/thetasveerhouse
+YouTube: https://www.youtube.com/@TheTasveerHouse
 
-How to use:
-1. Open index.html in your browser to preview.
-2. Replace the sample image links with your own photos.
-3. Update contact details in the Contact section.
-4. Upload the files to Netlify, GitHub Pages, WordPress, or your hosting provider.
+Files:
+- index.html / styles.css / script.js - website (static, GitHub Pages)
+- photo1.jpeg ... photo8.jpeg - portfolio photos
+- data/instagram.json - optional Instagram feed data (site keeps portfolio
+  photos when this is empty)
 
-Instagram username used: @thetasveerhouse
-Instagram link: https://www.instagram.com/thetasveerhouse
+Booking inquiries open WhatsApp or the visitor's mail app with the message
+pre-filled (GitHub Pages has no backend). To update the site, edit files
+and push to the main branch; GitHub Pages redeploys automatically.

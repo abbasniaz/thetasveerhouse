@@ -4,131 +4,126 @@ window.addEventListener('scroll', () => {
   else nav.classList.remove('scrolled');
 });
 
-// Contact form handling: try serverless POST -> fallback to mailto/WhatsApp
+// Mobile menu
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('navLinks');
+  toggle?.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+});
+
+// Lightbox
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const cap = document.getElementById('lightboxCaption');
+  if (!box || !img) return;
+  const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); };
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    el.addEventListener('click', () => {
+      img.src = el.src;
+      img.alt = el.alt;
+      cap.textContent = el.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      box.classList.add('open');
+      box.setAttribute('aria-hidden', 'false');
+    });
+  });
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.lightbox-close')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+});
+
+// Contact form: GitHub Pages has no backend, so send via WhatsApp or email directly.
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contactForm');
   const sendWhatsappBtn = document.getElementById('sendWhatsapp');
   const statusEl = document.getElementById('formStatus');
-
   if (!form) return;
+  const siteWhatsAppNumber = '16269443531';
+  const siteEmail = 'abbasniaz89@gmail.com';
 
-  const siteWhatsAppNumber = '16269443531'; // business WhatsApp number (international format, no '+')
-  const siteEmail = 'abbasniaz89@gmail.com'; // email for contact
-
-  const encode = (s) => encodeURIComponent(String(s || ''));
-
-  async function fallbackSend(emailTarget, name, email, phone, message) {
-    // fallback opens mail client addressed to emailTarget
-    const subject = `Inquiry from ${name} — The Tasveer House`;
-    const body = `Name: ${encode(name)}%0AEmail: ${encode(email)}%0APhone: ${encode(phone)}%0A%0AMessage:%0A${encode(message)}`;
-    window.location.href = `mailto:${emailTarget}?subject=${encode(subject)}&body=${body}`;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const collect = () => {
     const fd = new FormData(form);
-    const formObj = Object.fromEntries(fd.entries());
+    return Object.fromEntries(fd.entries());
+  };
+  const messageText = (d) => [
+    `Hi, my name is ${d.name || ''}.`,
+    `Shoot: ${d.service || 'Photography'}`,
+    d.date ? `Date: ${d.date}` : '',
+    d.location ? `Location: ${d.location}` : '',
+    `Email: ${d.email || ''}`,
+    d.phone ? `Phone: ${d.phone}` : '',
+    '',
+    d.message || ''
+  ].filter(Boolean).join('\n');
 
-    const name = formObj.name || '';
-    const email = formObj.email || '';
-    const phone = formObj.phone || '';
-    const method = formObj.method || 'email';
-    const message = formObj.message || '';
+  const valid = (d, needEmail) => {
+    if (d.hp_field) return false; // honeypot
+    if (!String(d.name || '').trim() || !String(d.message || '').trim() || (needEmail && !String(d.email || '').trim())) {
+      statusEl.textContent = needEmail
+        ? 'Please fill name, email, and message before sending.'
+        : 'Please enter your name and message before sending via WhatsApp.';
+      return false;
+    }
+    return true;
+  };
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      statusEl.textContent = 'Please fill name, email, and message before sending.';
+  const openWhatsApp = (d) => {
+    window.open(`https://wa.me/${siteWhatsAppNumber}?text=${encodeURIComponent(messageText(d))}`, '_blank', 'noopener');
+    statusEl.textContent = 'Opening WhatsApp with your inquiry ready to send…';
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = collect();
+    if (d.method === 'whatsapp') {
+      if (valid(d, false)) openWhatsApp(d);
       return;
     }
-
-    statusEl.textContent = 'Sending...';
-
-    // Try server endpoint first
-    try {
-      const resp = await fetch('/api/create-issue', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formObj, page: window.location.href })
-      });
-
-      const json = await resp.json().catch(() => ({}));
-      if (resp.ok && json.issueUrl) {
-        statusEl.innerHTML = `Thanks — your message has been received. <a href="${json.issueUrl}" target="_blank">View in inbox</a>`;
-        form.reset();
-        return;
-      }
-
-      // If server returned 4xx/5xx or missing issueUrl, fall back based on preferred method
-      console.error('Server create-issue failed', resp.status, json);
-      statusEl.textContent = 'Server submission failed; falling back to direct email/WhatsApp.';
-    } catch (err) {
-      console.error('Network/server error posting to /api/create-issue', err);
-      statusEl.textContent = 'Server unreachable; falling back to direct email/WhatsApp.';
-    }
-
-    // Fallback behavior
-    if (method === 'whatsapp') {
-      const text = `Hi, my name is ${encode(name)}.%0AEmail: ${encode(email)}%0APhone: ${encode(phone)}%0A%0AMessage:%0A${encode(message)}`;
-      const url = `https://wa.me/${siteWhatsAppNumber}?text=${text}`;
-      window.open(url, '_blank');
-      statusEl.textContent = 'Opening WhatsApp...';
-      return;
-    }
-
-    // Default fallback: open mailto to your site email
-    await fallbackSend(siteEmail, name, email, phone, message);
-    statusEl.textContent = 'Opening your mail app...';
+    if (!valid(d, true)) return;
+    const subject = encodeURIComponent(`Booking inquiry — ${d.service || 'Photography'} — ${d.name}`);
+    const body = encodeURIComponent(messageText(d));
+    window.location.href = `mailto:${siteEmail}?subject=${subject}&body=${body}`;
+    statusEl.textContent = 'Opening your mail app with your inquiry ready to send…';
   });
 
-  // Dedicated "Send via WhatsApp" button
-  if (sendWhatsappBtn) {
-    sendWhatsappBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const name = form.querySelector('#name')?.value || '';
-      const email = form.querySelector('#email')?.value || '';
-      const phone = form.querySelector('#phone')?.value || '';
-      const message = form.querySelector('#message')?.value || '';
-
-      if (!name.trim() || !message.trim()) {
-        statusEl.textContent = 'Please enter your name and message before sending via WhatsApp.';
-        return;
-      }
-
-      const text = `Hi, my name is ${encode(name)}.%0AEmail: ${encode(email)}%0APhone: ${encode(phone)}%0A%0AMessage:%0A${encode(message)}`;
-      const url = `https://wa.me/${siteWhatsAppNumber}?text=${text}`;
-      window.open(url, '_blank');
-      statusEl.textContent = 'Opening WhatsApp...';
-    });
-  }
+  sendWhatsappBtn?.addEventListener('click', () => {
+    const d = collect();
+    if (valid(d, false)) openWhatsApp(d);
+  });
 });
 
-// Instagram feed loader — loads pre-fetched data/instagram.json committed by the workflow
+// Instagram feed: relative path so it works on GitHub Pages project sites.
 async function loadInstagramFromRepo() {
   const grid = document.querySelector('.gallery-grid');
   if (!grid) return;
   try {
-    const resp = await fetch('/data/instagram.json', { cache: 'no-cache' });
+    const resp = await fetch('data/instagram.json', { cache: 'no-cache' });
     if (!resp.ok) return;
     const json = await resp.json();
-    const items = (json.items || []).slice(0, 12); // show latest 12
-    if (!items.length) return;
-
-    // Clear existing static images (if any)
+    const items = (json.items || []).filter(it => it.media_url && !String(it.id).startsWith('placeholder')).slice(0, 12);
+    if (!items.length) return; // keep the signature portfolio photos
     grid.innerHTML = '';
-
     items.forEach(it => {
       const imgSrc = (it.media_type === 'VIDEO') ? (it.thumbnail_url || it.media_url) : it.media_url;
+      const figure = document.createElement('figure');
+      figure.className = 'gallery-item';
       const a = document.createElement('a');
-      a.href = it.permalink;
+      a.href = it.permalink || 'https://www.instagram.com/thetasveerhouse';
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.className = 'ig-item';
-      const alt = (it.caption || '').replace(/"/g,'').slice(0,120);
-      a.innerHTML = `<img src="${imgSrc}" loading="lazy" alt="${alt}">`;
-      grid.appendChild(a);
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.loading = 'lazy';
+      img.alt = (it.caption || 'The Tasveer House on Instagram').slice(0, 120);
+      a.appendChild(img);
+      figure.appendChild(a);
+      grid.appendChild(figure);
     });
   } catch (err) {
     console.error('Failed to load Instagram JSON', err);
   }
 }
-
 document.addEventListener('DOMContentLoaded', loadInstagramFromRepo);

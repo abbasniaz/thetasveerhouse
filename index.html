@@ -4,11 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Tasveer House | Premium Photography</title>
-  <meta name="description" content="The Tasveer House - Premium wedding, portrait, and event photography. Instagram: @thetasveerhouse" />
+  <meta name="description" content="The Tasveer House — premium wedding, portrait and event photography in Chicago and across the USA. Book your shoot." />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Tasveer House | Premium Photography" />
+  <meta property="og:description" content="Capturing moments that feel timeless — weddings, portraits and events." />
+  <meta property="og:image" content="photo1.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23050505' stroke='%23c9a45c' stroke-width='4'/%3E%3Ctext x='50' y='63' font-size='38' text-anchor='middle' fill='%23f2d28a' font-family='Georgia'%3ETH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <nav class="navbar" id="navbar">
@@ -16,10 +23,12 @@
       <span class="brand-mark">TH</span>
       <span>The Tasveer House</span>
     </a>
-    <div class="nav-links">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
       <a href="#portfolio">Portfolio</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
+      <a href="https://www.youtube.com/@TheTasveerHouse" target="_blank" rel="noopener">YouTube</a>
       <a href="#contact" class="nav-cta">Book Now</a>
     </div>
   </nav>
@@ -32,7 +41,8 @@
       <p class="hero-text">Premium visual storytelling by <strong>The Tasveer House</strong> — elegant, emotional, and made for memories that deserve to live forever.</p>
       <div class="hero-buttons">
         <a href="#contact" class="btn primary">Book a Session</a>
-        <a href="https://www.instagram.com/thetasveerhouse" target="_blank" class="btn secondary">Instagram @thetasveerhouse</a>
+        <a href="https://www.instagram.com/thetasveerhouse" target="_blank" rel="noopener" class="btn secondary">Instagram @thetasveerhouse</a>
+        <a href="https://www.youtube.com/@TheTasveerHouse" target="_blank" rel="noopener" class="btn secondary">Watch on YouTube</a>
       </div>
     </div>
     <div class="scroll-note">Scroll to explore</div>
@@ -50,20 +60,18 @@
         <div class="section-label">Portfolio</div>
         <h2>Signature Work</h2>
       </div>
-      <a href="https://www.instagram.com/thetasveerhouse" target="_blank" class="text-link">View latest on Instagram</a>
+      <a href="https://www.instagram.com/thetasveerhouse" target="_blank" rel="noopener" class="text-link">View latest on Instagram</a>
     </div>
 
 <div class="gallery-grid">
-
-  <img src="photo1.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo2.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo3.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo4.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo5.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo6.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo7.jpeg" alt="Wedding Photography" loading="lazy">
-  <img src="photo8.jpeg" alt="Wedding Photography" loading="lazy">
-
+  <figure class="gallery-item"><img src="photo1.jpeg" alt="Signature wedding portrait by The Tasveer House" loading="lazy" data-lightbox><figcaption>Signature wedding portrait</figcaption></figure>
+  <figure class="gallery-item"><img src="photo2.jpeg" alt="Elegant couple session by The Tasveer House" loading="lazy" data-lightbox><figcaption>Elegant couple session</figcaption></figure>
+  <figure class="gallery-item"><img src="photo3.jpeg" alt="Timeless celebration moment by The Tasveer House" loading="lazy" data-lightbox><figcaption>Timeless celebration moment</figcaption></figure>
+  <figure class="gallery-item"><img src="photo4.jpeg" alt="Cinematic wedding detail by The Tasveer House" loading="lazy" data-lightbox><figcaption>Cinematic wedding detail</figcaption></figure>
+  <figure class="gallery-item"><img src="photo5.jpeg" alt="Golden-hour portrait by The Tasveer House" loading="lazy" data-lightbox><figcaption>Golden-hour portrait</figcaption></figure>
+  <figure class="gallery-item"><img src="photo6.jpeg" alt="Joyful event photography by The Tasveer House" loading="lazy" data-lightbox><figcaption>Joyful event photography</figcaption></figure>
+  <figure class="gallery-item"><img src="photo7.jpeg" alt="Refined bridal portrait by The Tasveer House" loading="lazy" data-lightbox><figcaption>Refined bridal portrait</figcaption></figure>
+  <figure class="gallery-item"><img src="photo8.jpeg" alt="Storytelling through light by The Tasveer House" loading="lazy" data-lightbox><figcaption>Storytelling through light</figcaption></figure>
 </div>
 
 </section>
@@ -89,6 +97,18 @@
         <p>Birthdays, engagements, cultural events, parties, and private celebrations.</p>
       </article>
     </div>
+  </section>
+
+  <section class="section process" id="process">
+    <div class="section-label">How Booking Works</div>
+    <h2>Simple, personal, stress-free.</h2>
+    <div class="service-grid">
+      <article><h3>1. Send Inquiry</h3><p>Share your date, city and the kind of shoot you have in mind.</p></article>
+      <article><h3>2. Plan Together</h3><p>We confirm availability, package, locations and the look you love.</p></article>
+      <article><h3>3. Shoot Day</h3><p>Relaxed, guided photography so real emotion leads every frame.</p></article>
+      <article><h3>4. Delivery</h3><p>Beautifully edited, high-resolution photos ready to share and print.</p></article>
+    </div>
+    <p class="process-note">Based in Chicago, available for destination shoots across the USA. Travel dates fill quickly — early booking is recommended.</p>
   </section>
 
   <section class="section about" id="about">
@@ -146,6 +166,21 @@
       <label for="phone">Phone (optional)</label>
       <input id="phone" name="phone" type="tel" placeholder="Phone number" />
 
+      <label for="service">Type of shoot</label>
+      <select id="service" name="service" required>
+        <option value="Wedding">Wedding</option>
+        <option value="Pre-Wedding / Couple">Pre-Wedding / Couple</option>
+        <option value="Portrait">Portrait</option>
+        <option value="Event">Event</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="date">Event date</label>
+      <input id="date" name="date" type="date" />
+
+      <label for="location">City / venue</label>
+      <input id="location" name="location" type="text" placeholder="Chicago, IL" />
+
       <label for="method">Preferred contact method</label>
       <select id="method" name="method" required>
         <option value="email">Email</option>
@@ -160,18 +195,24 @@
         <button type="button" id="sendWhatsapp" class="btn secondary">Send via WhatsApp</button>
       </div>
 
-      <small id="formStatus" aria-live="polite" style="display:block; margin-top:10px; color:var(--muted)">Tip: Messages will be added to your GitHub inbox when the site is deployed and configured; if the server is unreachable we'll open your mail or WhatsApp as a fallback.</small>
+      <small id="formStatus" aria-live="polite" style="display:block; margin-top:10px; color:var(--muted)">Your inquiry opens in WhatsApp or your mail app, ready to send — no account needed. We usually reply within 24 hours.</small>
     </form>
   </section>
 
   <footer>
     <div class="brand footer-brand"><span class="brand-mark">TH</span><span>The Tasveer House</span></div>
-    <p>Premium Photography • Instagram <a href="https://www.instagram.com/thetasveerhouse" target="_blank">@thetasveerhouse</a></p>
+    <p>Premium Photography • Chicago &amp; destination shoots across the USA</p>
+    <p><a href="https://www.instagram.com/thetasveerhouse" target="_blank" rel="noopener">Instagram</a> • <a href="https://www.youtube.com/@TheTasveerHouse" target="_blank" rel="noopener">YouTube</a> • <a href="https://wa.me/16269443531" target="_blank" rel="noopener">WhatsApp</a> • <a href="mailto:abbasniaz89@gmail.com">Email</a></p>
     <p class="copyright">© 2026 The Tasveer House. All rights reserved.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 
-<a href="https://wa.me/16269443531" class="whatsapp-button" target="_blank" aria-label="WhatsApp">💬</a>
+<a href="https://wa.me/16269443531" class="whatsapp-button" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+    <img id="lightboxImg" alt="Enlarged portfolio photo">
+    <p id="lightboxCaption"></p>
+  </div>
 </body>
 </html>
