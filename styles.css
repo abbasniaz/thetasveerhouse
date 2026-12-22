@@ -235,3 +235,7 @@ footer a { color: var(--gold-light); }
 .faq-list summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-light)}
 .faq-list p{color:var(--muted);line-height:1.8}
 @media(max-width:900px){.package-grid,.shorts-grid{grid-template-columns:1fr}.package-card.featured{transform:none}.short-frame{max-width:380px;margin:auto;width:100%}}
+
+.offer-bar{position:relative;z-index:40;margin-top:86px;background:linear-gradient(90deg,var(--gold),var(--gold-light));color:#1b1306;text-align:center;font-weight:800;letter-spacing:.08em;font-size:13px;padding:12px 16px}
+.offers .service-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.offers .service-grid{grid-template-columns:1fr}.offer-bar{margin-top:76px}}
