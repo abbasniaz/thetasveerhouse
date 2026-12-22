@@ -214,3 +214,24 @@ footer a { color: var(--gold-light); }
   .gallery-item img{height:230px}
 }
 @media (max-width:520px){.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:300px}}
+
+/* Top improvements */
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.filter-btn{background:transparent;border:1px solid rgba(201,164,92,.45);color:var(--muted);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1b1306;border-color:transparent}
+.packages-intro{color:var(--muted);line-height:1.8;max-width:680px}
+.package-grid{grid-template-columns:repeat(3,1fr)}
+.package-card{position:relative;display:flex;flex-direction:column}
+.package-card ul{color:var(--muted);line-height:2;padding-left:20px;flex:1}
+.package-for{color:var(--gold-light)!important;font-weight:700;letter-spacing:.04em}
+.package-card.featured{border-color:var(--gold);box-shadow:0 24px 60px rgba(201,164,92,.18);transform:translateY(-8px)}
+.package-badge{position:absolute;top:-14px;left:24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1b1306!important;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.package-card .btn{text-align:center;margin-top:18px}
+.shorts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.short-frame{aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid rgba(201,164,92,.3);background:#111}
+.short-frame iframe{width:100%;height:100%;border:0}
+.faq-list{max-width:860px;margin-top:30px;display:grid;gap:14px}
+.faq-list details{background:#101010;border:1px solid rgba(201,164,92,.22);border-radius:18px;padding:20px 24px}
+.faq-list summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-light)}
+.faq-list p{color:var(--muted);line-height:1.8}
+@media(max-width:900px){.package-grid,.shorts-grid{grid-template-columns:1fr}.package-card.featured{transform:none}.short-frame{max-width:380px;margin:auto;width:100%}}

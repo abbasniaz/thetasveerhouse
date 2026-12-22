@@ -127,3 +127,20 @@ async function loadInstagramFromRepo() {
   }
 }
 document.addEventListener('DOMContentLoaded', loadInstagramFromRepo);
+
+// Portfolio filters
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.gallery-item[data-category]');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    items.forEach(it => { it.style.display = (f === 'all' || it.dataset.category === f) ? '' : 'none'; });
+  }));
+  // Package buttons pre-fill the inquiry message
+  document.querySelectorAll('[data-package]').forEach(a => a.addEventListener('click', () => {
+    const msg = document.getElementById('message');
+    if (msg && !msg.value) msg.value = `Hi, I am interested in the ${a.dataset.package} package. `;
+  }));
+});
