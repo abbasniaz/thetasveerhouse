@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Studio | Order Photo Prints — The Tasveer House</title>
+  <meta name="description" content="Order premium photo prints from The Tasveer House in the Chicago area. Choose size, paper and crop, see your total instantly, and send your order on WhatsApp. Prints up to 13×19." />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Print Studio — The Tasveer House" />
+  <meta property="og:description" content="Your photos, printed beautifully. Sizes up to 13×19, local Chicago-area pickup or shipping." />
+  <meta property="og:image" content="photo1.jpeg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23050505' stroke='%23c9a45c' stroke-width='4'/%3E%3Ctext x='50' y='63' font-size='38' text-anchor='middle' fill='%23f2d28a' font-family='Georgia'%3ETH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://abbasniaz.github.io/thetasveerhouse/print.html" />
+  <link rel="stylesheet" href="print.css?v=1" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a class="brand" href="index.html#home">
+      <span class="brand-mark">TH</span>
+      <span>The Tasveer House</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#portfolio">Portfolio</a>
+      <a href="index.html#packages">Packages</a>
+      <a href="print.html" aria-current="page" class="nav-active">Print Studio</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact" class="nav-cta">Book Now</a>
+    </div>
+  </nav>
+
+  <header class="print-hero">
+    <p class="eyebrow">The Tasveer House Print Studio</p>
+    <h1>Your photos,<br>printed beautifully.</h1>
+    <p class="hero-text">Premium photo prints up to <strong>13×19″</strong>, printed locally in the Chicago area and color-checked by a photographer — not a machine in a drugstore.</p>
+    <div class="trust-row">
+      <span>✓ Free color check on every photo</span>
+      <span>✓ Crop preview before you order</span>
+      <span>✓ Local pickup or shipping</span>
+      <span>✓ No account needed</span>
+    </div>
+    <ol class="steps" aria-label="How ordering works">
+      <li><strong>1</strong> Add photos</li>
+      <li><strong>2</strong> Size, paper &amp; crop</li>
+      <li><strong>3</strong> Your details</li>
+      <li><strong>4</strong> Send on WhatsApp</li>
+    </ol>
+  </header>
+
+  <main class="print-app" id="printApp">
+    <section class="app-main">
+      <div class="price-strip" aria-label="Print prices">
+        <div><strong>4×6</strong><span>$3</span></div>
+        <div><strong>5×7</strong><span>$6</span></div>
+        <div><strong>8×10</strong><span>$12</span></div>
+        <div><strong>11×14</strong><span>$20</span></div>
+        <div><strong>13×19</strong><span>$30</span></div>
+        <div class="price-more"><strong>+ square &amp;<br>full-frame sizes</strong><span>in the app</span></div>
+      </div>
+
+      <div class="toolbar card">
+        <div>
+          <h2>1 · Add your photos</h2>
+          <p>Pick as many as you like. Your photos stay on your phone for preview — nothing is uploaded to this website.</p>
+        </div>
+        <div class="defaults">
+          <label>Default size
+            <select id="defaultSize"></select>
+          </label>
+          <label>Default paper
+            <select id="defaultFinish">
+              <option value="Luster (semi-gloss)">Luster — recommended</option>
+              <option value="Glossy">Glossy</option>
+              <option value="Matte">Matte</option>
+            </select>
+          </label>
+          <button type="button" class="btn secondary small" id="applyAllBtn" disabled>Apply to all photos</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add photos">
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <div class="drop-icon" aria-hidden="true">＋</div>
+        <strong>Tap to add photos</strong>
+        <span>or drag &amp; drop them here · JPG, PNG, HEIC and more</span>
+        <button type="button" class="text-btn" id="sampleBtn">Just looking? Try it with a sample photo</button>
+      </div>
+
+      <div class="photo-list-head" id="photoListHead" hidden>
+        <h2>2 · Customize each print</h2>
+        <button type="button" class="text-btn danger" id="clearAllBtn">Remove all</button>
+      </div>
+      <div id="photoList" class="photo-list" aria-live="polite"></div>
+
+      <section class="card details" id="detailsCard">
+        <h2>3 · Your details</h2>
+        <div class="form-grid">
+          <label>Full name *
+            <input id="custName" type="text" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>WhatsApp number *
+            <input id="custPhone" type="tel" autocomplete="tel" placeholder="(312) 555-0123">
+          </label>
+          <label>Email <span class="optional">(optional)</span>
+            <input id="custEmail" type="email" autocomplete="email" placeholder="you@email.com">
+          </label>
+          <label>Needed by <span class="optional">(optional)</span>
+            <input id="needDate" type="date">
+          </label>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>Pickup or shipping?</legend>
+          <label class="choice"><input type="radio" name="fulfillment" value="Local pickup (Rosemont / Chicago area)" checked>
+            <span><strong>Local pickup</strong><small>Rosemont / Chicago area · free · exact spot shared after confirmation</small></span>
+          </label>
+          <label class="choice"><input type="radio" name="fulfillment" value="Shipping">
+            <span><strong>Ship to me</strong><small>Shipping cost confirmed on WhatsApp before you pay</small></span>
+          </label>
+        </fieldset>
+
+        <label class="check-row"><input type="checkbox" id="rushCheck"> This is a rush order — please tell me the fastest ready time</label>
+        <label class="notes-label">Notes for Abbas <span class="optional">(gift message, framing, bulk order, anything)</span>
+          <textarea id="orderNotes" rows="3" placeholder="e.g. This is a gift. Please check the colors on photo 2. Ordering 25+ — bulk price?"></textarea>
+        </label>
+      </section>
+
+      <section class="card how">
+        <h2>How it works</h2>
+        <div class="how-grid">
+          <article><h3>Preview the exact crop</h3><p>Drag your photo inside the frame and zoom until it looks right. What you see is the shape that prints — no surprise cut-off heads.</p></article>
+          <article><h3>We check quality &amp; color</h3><p>The app warns you if a photo is too small for the size you picked. Then Abbas personally color-checks every file before printing.</p></article>
+          <article><h3>Confirm before you pay</h3><p>Your order opens in WhatsApp. Attach your original photos there, and Abbas confirms ready time, final total and payment before anything is printed.</p></article>
+        </div>
+        <p class="fine-print">Tip for best quality: in WhatsApp, send photos as <strong>Document</strong> (not Photo) so they arrive at full original quality. If we ever make a printing mistake, tell us and we will reprint it.</p>
+      </section>
+
+      <section class="card faq">
+        <h2>Print questions</h2>
+        <details><summary>Which paper should I choose?</summary><p><strong>Luster</strong> (semi-gloss) is our recommendation for most photos — rich color, low glare, fingerprints hide well. <strong>Glossy</strong> is shinier and punchier. <strong>Matte</strong> has no shine at all, lovely for black &amp; white and art-style prints.</p></details>
+        <details><summary>Full-bleed, white border, or fit whole photo?</summary><p><strong>Full-bleed</strong> fills the whole print edge to edge (some cropping). <strong>White border</strong> gives a classic finished frame look. <strong>Fit whole photo</strong> never crops anything — your full picture prints with white bands where the shape differs. Phone photos fit best in 8×12 / 12×18 full-frame sizes.</p></details>
+        <details><summary>How fast will my prints be ready?</summary><p>Ready time depends on order size and is confirmed on WhatsApp before you pay — often very fast for local pickup. Tick “rush order” if you have a deadline.</p></details>
+        <details><summary>Can I add a frame?</summary><p>Yes — choose “Add a frame” on any photo and Abbas will quote frame options on WhatsApp before printing. Nothing is charged for framing until you approve it.</p></details>
+        <details><summary>How do I pay?</summary><p>No payment is taken on this website. After Abbas confirms your order, final total (including shipping/tax if any) and payment method on WhatsApp, you pay before printing — or at pickup for local orders, as agreed.</p></details>
+      </section>
+    </section>
+
+    <aside class="summary card" aria-label="Order summary">
+      <h2>Your order</h2>
+      <div id="summaryEmpty" class="summary-empty">
+        <p>No photos yet.</p>
+        <p>Add a photo and your total will build here as you go — no surprises at the end.</p>
+      </div>
+      <div id="summaryBody" hidden>
+        <ul id="summaryLines" class="summary-lines"></ul>
+        <div class="summary-row"><span>Prints subtotal</span><strong id="subtotalEl">$0</strong></div>
+        <div class="summary-row muted"><span id="fulfillmentEl">Local pickup</span><span id="fulfillmentCostEl">Free</span></div>
+        <div class="summary-row total"><span>Estimated total</span><strong id="totalEl">$0</strong></div>
+        <p class="summary-note">Final total, ready time and payment are confirmed on WhatsApp before printing. Shipping/tax, if any, is confirmed first — never added silently.</p>
+      </div>
+      <p id="orderStatus" class="order-status" aria-live="polite"></p>
+      <button type="button" class="btn primary big" id="sendWhatsAppBtn">Send order on WhatsApp</button>
+      <div class="summary-actions">
+        <button type="button" class="btn secondary small" id="copyOrderBtn">Copy order summary</button>
+        <button type="button" class="btn secondary small" id="emailOrderBtn">Email order</button>
+      </div>
+      <p class="summary-note">After WhatsApp opens, attach your original photos in that chat so we can print them at full quality.</p>
+    </aside>
+  </main>
+
+  <div class="mobile-bar" id="mobileBar" hidden>
+    <div><strong id="mobileTotal">$0</strong><span id="mobileCount">0 prints</span></div>
+    <button type="button" class="btn primary" id="mobileSendBtn">Send order</button>
+  </div>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">TH</span><span>The Tasveer House</span></div>
+    <p>Premium Photography &amp; Print Studio • Chicago &amp; destination shoots across the USA</p>
+    <p><a href="index.html">Home</a> • <a href="https://www.instagram.com/thetasveerhouse" target="_blank" rel="noopener">Instagram</a> • <a href="https://www.youtube.com/@TheTasveerHouse" target="_blank" rel="noopener">YouTube</a> • <a href="https://wa.me/16269443531" target="_blank" rel="noopener">WhatsApp</a> • <a href="mailto:abbasniaz89@gmail.com">Email</a></p>
+    <p class="copyright">© 2026 The Tasveer House. All rights reserved.</p>
+  </footer>
+
+  <script src="print.js?v=1"></script>
+</body>
+</html>
