@@ -1,0 +1,12 @@
+{
+  "name": "The Tasveer House",
+  "short_name": "Tasveer House",
+  "description": "Chicago wedding, portrait and event photography, plus custom photo prints up to 13x19.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
